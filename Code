@@ -1,0 +1,19 @@
+#image operations using pixxel manipulation
+import cv2
+import numpy as np
+img=cv2.imread('C:\\Users\\Kusuma B\\Downloads\\ganesha.jpg')
+img=cv2.resize(img, (600,600))
+#split the image
+b, g, r = cv2.split(img)
+#cv2.imshow('blue',b)
+#cv2.imshow('red',r)
+#merge the channels of image
+manipulated=cv2.merge((r, g, b))
+side=np.hstack((img,manipulated))
+#print('shape of image',img.shape)
+#print('total number of pixels',img.size)
+#print('datatype',img.dtype)
+#print('img type',type(img))
+cv2.imshow('Original (Left) | Pixel manipulated (Right)', side)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
